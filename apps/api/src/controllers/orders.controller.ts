@@ -1,5 +1,6 @@
 import { Request,Response } from "express";
 import {z} from 'zod';
+import { getParam } from '../utils/params';
 import { clearCartService } from "../services/cart.services";
 import { checkOwnershipOrAdmin } from "../middlewares/checkOwner";
 import {
@@ -42,7 +43,7 @@ export const getOrders = async (req:Request , res:Response)=>{
 // get specific order
 export const getOrder = async (req:Request , res:Response)=>{
     try{
-        const orderId = req.params.orderId;
+        const orderId = getParam(req.params.orderId);
         if(!orderId) return res.status(400).json({message:"Missing Order Id!"});
         
         const foundOrder = await getOrderService(orderId,req.role , req.id);
@@ -69,7 +70,7 @@ export const checkOut = async (req:Request , res:Response) =>{
     try{
 
         const user_id = req.id;
-        const orderId = req.params.orderId;
+        const orderId = getParam(req.params.orderId);
         if(!orderId) return res.status(400).json({message:"Bad request: Missing order id"});
 
         const foundOrder = await getOrderService(orderId,req.role , req.id);
@@ -97,7 +98,7 @@ export const checkOut = async (req:Request , res:Response) =>{
 // update existing Order
 export const updateOrder = async (req:Request , res:Response) =>{
     try{        
-        const {orderId} = req.params;
+        const orderId = getParam(req.params.orderId);
         if(!orderId) return res.status(400).json({message:"Missing user Id!"});
         
         const validationSchema = req.role === ROLES_LIST.admin
@@ -127,7 +128,8 @@ export const updateOrder = async (req:Request , res:Response) =>{
 export const cancelOrderItem = async (req:Request , res:Response) =>{
     try{
         const {cancellation_reason = null} = req.body || {};
-        const {orderId,product_id} = req.params;
+        const orderId = getParam(req.params.orderId);
+        const product_id = getParam(req.params.product_id);
         if(!product_id || !orderId) 
             return res.status(400).json({message:"Bad request: Missing Data!"});
 
@@ -156,7 +158,7 @@ export const cancelOrderItem = async (req:Request , res:Response) =>{
 // we are not deleting any thing(soft delete) just cancel order to use data in analysis
 export const cancelOrder = async (req:Request , res:Response) =>{
     try{
-        const {orderId} = req.params;
+        const orderId = getParam(req.params.orderId);
         if(!orderId) return res.status(400).json({message:"Missing order id"});
 
         const {cancellation_reason = null} = req.body || {};
@@ -185,7 +187,7 @@ export const cancelOrder = async (req:Request , res:Response) =>{
 
 export const trackOrder = async (req:Request , res:Response) =>{
     try{
-        const {orderId} = req.params;
+        const orderId = getParam(req.params.orderId);
         if(!orderId) return res.status(400).json({message:"Bad request: Missing order id!"});
         
         const order = await getOrderService(orderId , req.role , req.id);
@@ -209,7 +211,7 @@ export const trackOrder = async (req:Request , res:Response) =>{
 export const updateTrack = async (req:Request , res:Response)=>{
     try{
 
-        const orderId = req.params.orderId;
+        const orderId = getParam(req.params.orderId);
         if(!orderId) return res.status(400).json({message:"Bad request : Missing order id!"});
 
         const valid = updateStatusValidation.safeParse(req.body);
@@ -244,7 +246,7 @@ export const updateTrack = async (req:Request , res:Response)=>{
 
 export const requestReturn = async (req:Request , res:Response)=>{
     try{
-        const orderId = req.params.orderId;
+        const orderId = getParam(req.params.orderId);
         const {return_reason = null} = req.body || {};
         if(!orderId) return res.status(400).json({message:"Missing Order Id!"});
 
@@ -273,7 +275,7 @@ export const requestReturn = async (req:Request , res:Response)=>{
 
 export const handleReturnApproval = async(req:Request , res:Response)=>{
     try{
-        const {orderId} = req.params;
+        const orderId = getParam(req.params.orderId);
         const {return_status , rejection_reason = null} = req.body
         if(!orderId) return res.status(400).json({message:"Missing order id"});
 
@@ -306,7 +308,7 @@ export const handleReturnApproval = async(req:Request , res:Response)=>{
 
 export const completeReturn = async(req:Request , res:Response)=>{
     try{
-        const {orderId} = req.params;
+        const orderId = getParam(req.params.orderId);
         if(!orderId) return res.status(400).json({message:"Missing order id"});
 
         const foundOrder = await getOrderService(orderId , req.role , req.id);

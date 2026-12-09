@@ -41,11 +41,8 @@
     "vitest": "^4.0.7"
   },
   "dependencies": {
-    "@adminjs/express": "^6.1.1",
-    "@adminjs/mongoose": "^4.1.0",
     "@jest/globals": "^30.2.0",
     "@types/express": "^5.0.3",
-    "adminjs": "^7.8.17",
     "bcrypt": "^6.0.0",
     "cookie-parser": "^1.4.7",
     "dotenv": "^17.2.3",

@@ -1,5 +1,6 @@
 import { Request,Response } from "express";
 import {checkOwnershipOrAdmin} from '../middlewares/checkOwner';
+import { getParam } from '../utils/params';
 import {
     getProductsServices,
     getProductService,
@@ -30,7 +31,7 @@ export const getProducts = async (req:Request , res:Response)=>{
 // get specific product
 export const getProduct = async (req:Request , res:Response)=>{
     try{
-        const id = req.params.id;
+        const id = getParam(req.params.id);
         if(!id) return res.status(400).json({message:"Missing product Id!"});
 
         const product = await getProductService(id);
@@ -84,7 +85,7 @@ export const addProduct = async (req:Request , res:Response) =>{
 // update existing product
 export const updateProduct = async (req:Request , res:Response) =>{
     try{
-        const id = req.params.id;
+        const id = getParam(req.params.id);
         if(!id) return res.status(400).json({message:"Missing Prdouct Id!"});
         
         const product = await updatedProductService(id , req.body);
@@ -121,7 +122,7 @@ export const updateProduct = async (req:Request , res:Response) =>{
 //delete existing product
 export const deleteProduct = async (req:Request , res:Response) =>{
     try{
-        const id = req.params.id;
+        const id = getParam(req.params.id);
         if(!id) return res.status(400).json({message:"Missing Product Id!"});
 
         const user = await getProductService(id);

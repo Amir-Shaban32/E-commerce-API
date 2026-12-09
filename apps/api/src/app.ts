@@ -20,7 +20,6 @@ import googleRouter from './routes/googleAuth.routes';
 import passport from "passport";
 import session from 'express-session';
 import "./config/passport";
-import { adminjs , adminRouter } from './admin/admin';
 
 const app:Application = express();
 
@@ -62,7 +61,6 @@ app.use(passport.session());
 
 // ------------------ routes ------------------
 
-app.use(adminjs.options.rootPath , adminRouter);
 app.use('/api/users',usersRouter);
 app.use('/api/orders' , ordersRouter);
 app.use('/api/cart' , cartRouter);

@@ -1,5 +1,6 @@
 import { Request, Response } from "express";
 import { checkOwnershipOrAdmin } from "../middlewares/checkOwner";
+import { getParam } from "../utils/params";
 import {
   getPaymentService,
   createPaymentService,
@@ -9,7 +10,7 @@ import { getOrderService } from "../services/orders.services";
 
 export const getPayment = async (req: Request, res: Response) => {
   try {
-    const { id } = req.params;
+    const id = getParam(req.params.id);
     if (!id)
       return res.status(400).json({ message: "Bad request: Missing data" });
 
@@ -37,7 +38,7 @@ export const getPayment = async (req: Request, res: Response) => {
 
 export const getPaymentByOrderId = async (req: Request, res: Response) => {
   try {
-    const { order_id } = req.params;
+    const order_id = getParam(req.params.order_id);
     if (!order_id)
       return res.status(400).json({ message: "Bad request: Missing data" });
 

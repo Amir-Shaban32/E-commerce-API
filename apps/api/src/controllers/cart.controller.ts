@@ -1,5 +1,6 @@
 import { Request,Response } from "express";
 import { checkOwnershipOrAdmin } from "../middlewares/checkOwner";
+import { getParam } from "../utils/params";
 import { 
     getCartService,
     clearCartService, 
@@ -92,7 +93,7 @@ export const addItem = async (req:Request , res:Response)=>{
 
 export const deleteItem = async (req:Request , res:Response) =>{
     try{
-        const product_id = req.params.product_id;
+        const product_id = getParam(req.params.product_id);
         if(!product_id) return res.status(400).json({message:"Missing Product Id!"});
 
         const user_id = req.id;

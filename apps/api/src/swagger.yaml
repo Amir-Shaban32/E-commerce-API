@@ -1755,33 +1755,6 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
 
-  /admin:
-    get:
-      summary: AdminJS Dashboard
-      description: >
-        Serves the **AdminJS** (Admin Panel) interface for managing application data.  
-        This route provides a web-based dashboard for administrators to view and manage users, products, orders, and other entities.
-
-        > ⚠️ Access to this route is typically restricted to authorized admin users.
-      tags:
-        - Admin
-      security:
-        - bearerAuth: []
-      responses:
-        "200":
-          description: AdminJS dashboard loaded successfully
-          content:
-            text/html:
-              schema:
-                type: string
-                example: "<!DOCTYPE html><html><head><title>AdminJS</title></head><body>...</body></html>"
-        "401":
-          description: Unauthorized access (admin authentication required)
-        "403":
-          description: Forbidden (insufficient privileges)
-        "500":
-          description: Internal Server Error
-
 components:
   securitySchemes:
     bearerAuth:

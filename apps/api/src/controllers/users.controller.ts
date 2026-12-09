@@ -3,6 +3,7 @@ import { IUsers } from "../types/users.types";
 import { handleLogIn } from "../controllers/auth/login.controller";
 import { handleRegister } from "../controllers/auth/register.controller";
 import { checkOwnershipOrAdmin } from "../middlewares/checkOwner";
+import { getParam } from "../utils/params";
 import {
     getUsersServices,
     deleteUserService,
@@ -32,7 +33,7 @@ export const getUsers = async (req:Request , res:Response)=>{
 // get specific user
 export const getUser = async (req:Request , res:Response)=>{
     try{
-        const id = req.params.id;
+        const id = getParam(req.params.id);
         if(!id) return res.status(400).json({message:"Missing user Id!"});
 
         const user = await getUserService(id);
@@ -98,7 +99,7 @@ export const updateUser = async (req:Request , res:Response) =>{
 export const deleteUser = async (req:Request , res:Response) =>{
     try{
 
-        const id = req.params.id;
+        const id = getParam(req.params.id);
         if(!id) return res.status(400).json({message:"Missing user Id!"});
 
         const user = await getUserService(req.id);

@@ -1,5 +1,6 @@
 import { Request,Response } from "express";
 import { checkOwnershipOrAdmin } from "../middlewares/checkOwner";
+import { getParam } from "../utils/params";
 import {
     getCategoriesServices,
     getCategoryService,
@@ -31,7 +32,7 @@ export const getCategories = async (req:Request , res:Response)=>{
 // get specific Category
 export const getCategory = async (req:Request , res:Response)=>{
     try{
-        const id = req.params.id;
+        const id = getParam(req.params.id);
         if(!id) return res.status(400).json({message:"Missing category Id!"});
 
         const category = await getCategoryService(id);
@@ -86,7 +87,7 @@ export const addCategory = async (req:Request , res:Response) =>{
 // update existing Category
 export const updateCategory = async (req:Request , res:Response) =>{
     try{
-        const id = req.params.id;
+        const id = getParam(req.params.id);
         if(!id) return res.status(400).json({message:"Missing Id!"});
         
         const product = await updatedCategoryService(id,req.body);
@@ -119,7 +120,7 @@ export const updateCategory = async (req:Request , res:Response) =>{
 export const deleteCategory = async (req:Request , res:Response) =>{
     try{
 
-        const id = req.params.id;
+        const id = getParam(req.params.id);
         if(!id) return res.status(400).json({message:"Missing Category Id!"});
 
         const category = await getCategoryService(req.id);
