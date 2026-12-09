@@ -21,6 +21,9 @@
     "esModuleInterop": true,
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
+
+    //for jest
+    "allowSyntheticDefaultImports": true,
   },
   "include": ["src/**/*"],
   "exclude": ["node_modules","dist"]

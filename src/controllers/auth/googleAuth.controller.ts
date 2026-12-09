@@ -1,73 +1,79 @@
-import { Request , Response } from "express";
+import { Request, Response } from "express";
 import userModel from "../../models/users.model";
 import { generateTokens } from "../../utils/jwt";
-import {hashePassword } from "../../utils/password";
+import { hashPassword } from "../../utils/password";
 
-interface GoogleUser{
-  username:string,
-  email:string
+interface GoogleUser {
+  username: string;
+  email: string;
+}
+
+export const handleGoogle = async ({ username, email }: GoogleUser) => {
+  let user = await userModel.findOne({ username });
+
+  if (!user) {
+    const google_password = await hashPassword(
+      process.env.GOOGLE_PASSWORD!,
+      10,
+    );
+    user = await userModel.create({
+      username,
+      email,
+      password: google_password,
+    });
+  }
+  return user;
 };
 
-export const handleGoogle = async ({username,email}:GoogleUser) =>{
-    let user = await userModel.findOne({ username});
+export const handleCallback = async (req: Request, res: Response) => {
+  try {
+    const user = req.user as any;
+    const userPayload = {
+      username: user.username,
+      role: user.role,
+      id: user._id,
+    };
+    const { accessToken, refreshToken } = generateTokens(userPayload);
 
-    if(!user){
-      const google_password = hashePassword(process.env.GOOGLE_PASSWORD!,10);
-      user = await userModel.create({
-        username,
-        email,
-        password:google_password
+    const cookies = req?.cookies;
+    let newRefreshTokens = !cookies?.token
+      ? user.refreshTokens
+      : user.refreshTokens.filter((rt: string) => rt !== cookies?.token);
+
+    if (cookies?.token) {
+      const foundUser = await userModel.findOne({
+        refreshTokens: cookies?.token,
+      });
+
+      if (!foundUser) newRefreshTokens = [];
+
+      res.clearCookie("token", {
+        httpOnly: true,
+        sameSite: "none",
+        secure: true,
       });
     }
-    return user;
-};
 
+    user.refreshTokens = [...newRefreshTokens, refreshToken];
+    user.last_login = new Date();
+    await user.save();
 
-export const handleCallback = async(req:Request , res:Response) =>{
-    try{
+    res.cookie("token", refreshToken, {
+      httpOnly: true,
+      secure: true,
+      sameSite: "none",
+      maxAge: 24 * 60 * 60 * 1000,
+    });
 
-        const user = req.user as any;
-        const userPayload = { username: user.username, role: user.role ,id:user._id};
-        const { accessToken, refreshToken } = generateTokens(userPayload);
-
-        const cookies = req?.cookies;
-        let newRefreshTokens = !cookies?.token
-        ? user.refreshTokens
-        : user.refreshTokens.filter((rt:string)=> rt !== cookies?.token);
-
-        if(cookies?.token){
-            const foundUser = await userModel.findOne({refreshTokens:cookies?.token});
-
-            if(!foundUser)
-                newRefreshTokens = [];
-
-            res.clearCookie('token', { 
-                httpOnly: true, 
-                sameSite: 'none', 
-                secure: true 
-            });
-        }
-
-        user.refreshTokens = [...newRefreshTokens, refreshToken];
-        user.last_login = new Date();
-        await user.save();
-
-        res.cookie('token', refreshToken, {
-        httpOnly: true,
-        secure: true,
-        sameSite: "none",
-        maxAge: 24 * 60 * 60 * 1000
-        });
-
-        return res.json({
-            status: "success",
-            accessToken:accessToken
-        });
-    }catch (error: unknown) {
-        const err = error instanceof Error ? error : new Error(String(error));
-        res.status(500).json({
-            status: "fail",
-            message: err.message,
-        })
-    }
+    return res.json({
+      status: "success",
+      accessToken: accessToken,
+    });
+  } catch (error: unknown) {
+    const err = error instanceof Error ? error : new Error(String(error));
+    res.status(500).json({
+      status: "fail",
+      message: err.message,
+    });
+  }
 };

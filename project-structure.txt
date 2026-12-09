@@ -1,0 +1,88 @@
+.
+├── package.json
+├── pnpm-lock.yaml
+├── project-structure.txt
+├── README.md
+├── src
+│   ├── admin
+│   │   └── admin.ts
+│   ├── app.ts
+│   ├── config
+│   │   ├── dbConnection.ts
+│   │   ├── passport.ts
+│   │   └── roles_list.ts
+│   ├── controllers
+│   │   ├── auth
+│   │   │   ├── googleAuth.controller.ts
+│   │   │   ├── login.controller.ts
+│   │   │   ├── logout.controller.ts
+│   │   │   ├── refreshTokens.controller.ts
+│   │   │   └── register.controller.ts
+│   │   ├── cart.controller.ts
+│   │   ├── categories.controller.ts
+│   │   ├── orders.controller.ts
+│   │   ├── payments.controller.ts
+│   │   ├── products.controller.ts
+│   │   ├── users.controller.ts
+│   │   └── webhook.controller.ts
+│   ├── middlewares
+│   │   ├── authentication.ts
+│   │   ├── checkOwner.ts
+│   │   ├── errorHandler.ts
+│   │   ├── getPrice.ts
+│   │   └── verifyRoles.ts
+│   ├── models
+│   │   ├── cart.model.ts
+│   │   ├── category.model.ts
+│   │   ├── orders.model.ts
+│   │   ├── payments.model.ts
+│   │   ├── products.model.ts
+│   │   └── users.model.ts
+│   ├── routes
+│   │   ├── api
+│   │   │   ├── cart.routes.ts
+│   │   │   ├── categories.routes.ts
+│   │   │   ├── orders.routes.ts
+│   │   │   ├── payments.routes.ts
+│   │   │   ├── products.routes.ts
+│   │   │   └── users.routes.ts
+│   │   ├── auth.routes.ts
+│   │   ├── googleAuth.routes.ts
+│   │   ├── logout.routes.ts
+│   │   ├── refreshToken.routes.ts
+│   │   └── register.routes.ts
+│   ├── server.ts
+│   ├── services
+│   │   ├── cart.services.ts
+│   │   ├── categories.services.ts
+│   │   ├── orders.services.ts
+│   │   ├── payments.services.ts
+│   │   ├── products.services.ts
+│   │   ├── users.services.ts
+│   │   └── webhook.service.ts
+│   ├── swagger.yaml
+│   ├── types
+│   │   ├── adminjs-mongoose.d.ts
+│   │   ├── cart.types.ts
+│   │   ├── category.types.ts
+│   │   ├── express
+│   │   │   └── express.d.ts
+│   │   ├── order.types.ts
+│   │   ├── payment.types.ts
+│   │   ├── products.types.ts
+│   │   └── users.types.ts
+│   ├── utils
+│   │   ├── apiFeatures.ts
+│   │   ├── jwt.ts
+│   │   └── password.ts
+│   └── validation
+│       ├── cart.validation.ts
+│       ├── categories.validation.ts
+│       ├── orders.validation.ts
+│       ├── payments.validation.ts
+│       ├── products.validation.ts
+│       └── user.validation.ts
+├── test.txt
+└── tsconfig.json
+
+15 directories, 71 files

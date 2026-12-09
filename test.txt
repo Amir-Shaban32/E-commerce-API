@@ -1,0 +1,36 @@
+{
+  "username": "amir123",
+  "email": "amir123@example.com",
+  "password": "AmirPass123!"
+}
+{
+  "username": "sara456",
+  "email": "sara456@example.com",
+  "password": "SaraPass123!",
+  "phone_number": "+201234567890"
+}
+{
+  "username": "mohamed789",
+  "email": "mohamed789@example.com",
+  "password": "MohamedPass123!",
+  "shipping_address": [
+    {
+      "country": "Egypt",
+      "city": "Cairo",
+      "street": "Nasr City, 10th Street",
+      "zip": "11765"
+    }
+  ]
+}
+{
+  "username": "lina999",
+  "email": "lina999@example.com",
+  "password": "LinaPass123!",
+  "payment_method": [
+    {
+      "type": "card",
+      "last4": "4242",
+      "provider": "Visa"
+    }
+  ]
+}
